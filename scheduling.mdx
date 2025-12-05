@@ -1,0 +1,105 @@
+---
+title: Scheduling
+description: Master Jobber's scheduling features for efficient appointment management
+---
+
+## Scheduling Overview
+
+Jobber's scheduling system helps service businesses optimize their operations by managing appointments, dispatching teams, and tracking job progress. With automated scheduling algorithms and mobile access, you can reduce travel time and improve customer satisfaction.
+
+Effective scheduling is the backbone of successful service businesses. Jobber provides tools to handle everything from single appointments to complex multi-day projects with multiple technicians.
+
+<Tabs>
+  <Tab title="Appointment Booking" icon="calendar">
+    Create and manage customer appointments with drag-and-drop scheduling.
+    
+    <Steps>
+      <Step title="Select Time Slot" icon="clock">
+        Choose available time slots from your calendar view.
+      </Step>
+      <Step title="Add Customer Details" icon="user">
+        Link the appointment to an existing or new customer.
+      </Step>
+      <Step title="Assign Resources" icon="users">
+        Select technicians and equipment needed for the job.
+      </Step>
+      <Step title="Send Confirmation" icon="send">
+        Automatically notify the customer via email or SMS.
+      </Step>
+    </Steps>
+    
+    <CodeGroup tabs="Create Appointment,Update Status">
+      ````javascript
+const appointment = {
+  start_at: '2024-01-15T10:00:00Z',
+  end_at: '2024-01-15T12:00:00Z',
+  client_id: 12345,
+  job_type: 'Plumbing Repair',
+  assigned_to: [67890]
+};
+
+const response = await fetch('/api/appointments', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+  body: JSON.stringify(appointment)
+});
+````
+      ````javascript
+const updateData = { status: 'in_progress' };
+const response = await fetch(`/api/appointments/${appointmentId}`, {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+  body: JSON.stringify(updateData)
+});
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Route Optimization" icon="map">
+    Optimize technician routes to minimize travel time and maximize productivity.
+    
+    <Callout kind="tip">Enable GPS tracking in the mobile app for automatic route optimization.</Callout>
+    
+    Jobber uses advanced algorithms to sequence appointments efficiently, reducing fuel costs and increasing daily job capacity.
+  </Tab>
+</Tabs>
+
+## Recurring Jobs
+
+Set up recurring maintenance schedules for regular service customers.
+
+<Steps>
+  <Step title="Define Schedule" icon="repeat">
+    Choose frequency (weekly, monthly, quarterly) and duration.
+  </Step>
+  <Step title="Set Pricing" icon="dollar-sign">
+    Configure pricing for recurring services.
+  </Step>
+  <Step title="Automate Reminders" icon="bell">
+    Set up automatic customer notifications before each visit.
+  </Step>
+</Steps>
+
+<Expandable title="Conflict Resolution" default-open="false">
+  When scheduling conflicts occur, Jobber provides visual indicators and suggestions for resolution. You can reschedule appointments, reassign technicians, or adjust job durations to resolve conflicts quickly.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Calendar Views" default-open="false">
+    Switch between day, week, and month views to manage your schedule effectively. Color-coding helps distinguish between job types and technician assignments.
+  </Expandable>
+  <Expandable title="Team Coordination" default-open="false">
+    Coordinate multiple technicians on large jobs with shared schedules and real-time updates. Track job progress and communicate with team members directly from the app.
+  </Expandable>
+</ExpandableGroup>
+
+## Automated Reminders
+
+Reduce no-shows with automated SMS and email reminders.
+
+| Reminder Type | Timing | Method |
+|---------------|--------|--------|
+| Confirmation | After booking | Email/SMS |
+| Day before | 24 hours prior | SMS |
+| Morning of | Same day morning | SMS |
+
+<Callout kind="success">Automated reminders can reduce no-shows by up to 30%.</Callout>

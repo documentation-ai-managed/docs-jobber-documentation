@@ -1,0 +1,109 @@
+---
+title: Authentication
+description: Learn how to authenticate with the Jobber API and manage access tokens
+---
+
+## Authentication Overview
+
+Jobber uses OAuth 2.0 for API authentication, providing secure access to your business data. This guide covers the authentication flow, token management, and best practices for keeping your integrations secure.
+
+Authentication is the first step in building integrations with Jobber. Whether you're developing a custom app or connecting third-party tools, proper authentication ensures your requests are authorized and your data remains protected.
+
+<Tabs>
+  <Tab title="OAuth Flow" icon="key">
+    Jobber implements the standard OAuth 2.0 authorization code flow for web applications.
+    
+    <Steps>
+      <Step title="Register Application" icon="settings">
+        Create an application in your Jobber developer account to obtain client credentials.
+      </Step>
+      <Step title="Request Authorization" icon="send">
+        Direct users to Jobber's authorization endpoint with your client ID and requested scopes.
+      </Step>
+      <Step title="Exchange Code" icon="refresh-cw">
+        Exchange the authorization code for access and refresh tokens.
+      </Step>
+      <Step title="Use Tokens" icon="check">
+        Include the access token in API requests for authentication.
+      </Step>
+    </Steps>
+    
+    <CodeGroup tabs="Authorization Request,Token Exchange">
+      ````javascript
+const authUrl = `https://api.getjobber.com/oauth/authorize?client_id=${clientId}&response_type=code&scope=read write`;
+window.location.href = authUrl;
+````
+      ````javascript
+const tokenResponse = await fetch('https://api.getjobber.com/oauth/token', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    grant_type: 'authorization_code',
+    client_id: clientId,
+    client_secret: clientSecret,
+    code: authorizationCode
+  })
+});
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="API Keys" icon="terminal">
+    For server-to-server integrations, use API keys with appropriate permissions.
+    
+    <Callout kind="alert">Keep API keys secure and never expose them in client-side code.</Callout>
+    
+    ```javascript
+const headers = {
+  'Authorization': `Bearer ${apiKey}`,
+  'Content-Type': 'application/json'
+};
+
+const response = await fetch('/api/jobs', { headers });
+```
+  </Tab>
+</Tabs>
+
+## Token Management
+
+Access tokens expire after 1 hour, requiring refresh for continued access.
+
+<Steps>
+  <Step title="Store Tokens" icon="database">
+    Securely store access and refresh tokens in your application.
+  </Step>
+  <Step title="Check Expiry" icon="clock">
+    Monitor token expiration and refresh before making API calls.
+  </Step>
+  <Step title="Handle Refresh" icon="refresh-cw">
+    Use the refresh token to obtain new access tokens automatically.
+  </Step>
+</Steps>
+
+<Expandable title="Security Best Practices" default-open="false">
+  - Store tokens securely using encrypted storage
+  - Implement token rotation and regular key updates
+  - Use HTTPS for all API communications
+  - Limit token scopes to minimum required permissions
+  - Monitor API usage and revoke compromised tokens immediately
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Auth Issues" default-open="false">
+    Common authentication errors include expired tokens, invalid scopes, and rate limiting. Check your application logs and ensure proper token refresh implementation.
+  </Expandable>
+  <Expandable title="Rate Limits" default-open="false">
+    Jobber enforces rate limits of 1000 requests per hour for most endpoints. Implement exponential backoff for retry logic.
+  </Expandable>
+</ExpandableGroup>
+
+## Scopes and Permissions
+
+Jobber supports granular permissions through OAuth scopes.
+
+| Scope | Description |
+|-------|-------------|
+| `read` | Read access to business data |
+| `write` | Create and modify business data |
+| `admin` | Administrative operations |
+
+<Callout kind="info">Always request the minimum scopes required for your integration to enhance security.</Callout>

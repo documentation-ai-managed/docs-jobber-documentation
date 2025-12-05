@@ -1,0 +1,113 @@
+---
+title: Invoicing
+description: Create and manage invoices with Jobber's comprehensive billing system
+---
+
+## Invoicing Overview
+
+Jobber's invoicing system streamlines the entire billing process, from quote creation to payment collection. Generate professional invoices, track payments, and manage billing cycles with integrated payment processing and automated reminders.
+
+Effective invoicing is crucial for maintaining healthy cash flow in service businesses. Jobber provides tools to create accurate invoices quickly, send them automatically, and track payment status in real-time.
+
+<Tabs>
+  <Tab title="Invoice Creation" icon="file-text">
+    Create detailed invoices with line items, taxes, and custom fields.
+    
+    <Steps>
+      <Step title="Select Job" icon="briefcase">
+        Link the invoice to a completed job or create standalone.
+      </Step>
+      <Step title="Add Line Items" icon="list">
+        Include services, parts, labor hours, and descriptions.
+      </Step>
+      <Step title="Apply Taxes" icon="percent">
+        Automatically calculate applicable taxes and fees.
+      </Step>
+      <Step title="Send Invoice" icon="send">
+        Deliver via email, SMS, or print for manual delivery.
+      </Step>
+    </Steps>
+    
+    <CodeGroup tabs="Create Invoice,Add Payment">
+      ````javascript
+const invoice = {
+  client_id: 12345,
+  line_items: [
+    { description: 'Plumbing repair', quantity: 1, rate: 150.00 },
+    { description: 'Parts', quantity: 2, rate: 25.00 }
+  ],
+  tax_rate: 0.08,
+  due_date: '2024-01-30'
+};
+
+const response = await fetch('/api/invoices', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+  body: JSON.stringify(invoice)
+});
+````
+      ````javascript
+const payment = {
+  invoice_id: invoiceId,
+  amount: 200.00,
+  payment_method: 'credit_card',
+  transaction_id: 'txn_123456'
+};
+
+const response = await fetch('/api/payments', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+  body: JSON.stringify(payment)
+});
+````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Payment Processing" icon="credit-card">
+    Accept payments through integrated payment gateways with secure processing.
+    
+    <Callout kind="info">Jobber integrates with Stripe and other major payment processors for secure transactions.</Callout>
+    
+    Process credit cards, ACH transfers, and digital wallets directly through the platform.
+  </Tab>
+</Tabs>
+
+## Invoice Templates
+
+Customize invoice appearance with professional templates.
+
+<Steps>
+  <Step title="Choose Template" icon="palette">
+    Select from pre-designed templates or create custom layouts.
+  </Step>
+  <Step title="Add Branding" icon="image">
+    Include your logo, colors, and business information.
+  </Step>
+  <Step title="Configure Fields" icon="settings">
+    Set up custom fields for additional information.
+  </Step>
+</Steps>
+
+<Expandable title="Recurring Invoicing" default-open="false">
+  Set up automatic invoicing for recurring services like maintenance contracts. Define billing cycles, amounts, and payment terms for hassle-free recurring revenue management.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Tax Management" default-open="false">
+    Configure tax rates for different regions and services. Jobber automatically calculates and applies the correct taxes based on your location and service type.
+  </Expandable>
+  <Expandable title="Payment Tracking" default-open="false">
+    Monitor payment status with overdue notifications and collection workflows. Set up automated reminders and late fees to improve cash flow.
+  </Expandable>
+</ExpandableGroup>
+
+## Financial Reports
+
+Generate comprehensive financial reports for business insights.
+
+| Report Type | Frequency | Details |
+|-------------|-----------|---------|
+| Revenue | Monthly | Total income by service type |
+| Accounts Receivable | Weekly | Outstanding invoices and aging |
+| Profit & Loss | Quarterly | Detailed financial performance |
+
+<Callout kind="success">Use financial reports to identify trends and optimize pricing strategies.</Callout>
